@@ -84,6 +84,42 @@
             background-size: 28px 28px;
             background-position: 0 0, 14px 14px;
         }
+        .pattern-gingham {
+            background-image:
+                linear-gradient(90deg, rgba(255,255,255,0.35) 50%, transparent 50%),
+                linear-gradient(rgba(0,0,0,0.06) 50%, transparent 50%);
+            background-size: 26px 26px;
+        }
+        .pattern-stripes {
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(255,255,255,0.35),
+                rgba(255,255,255,0.35) 8px,
+                transparent 8px,
+                transparent 18px
+            );
+        }
+        .pattern-hearts {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath fill='rgba(255,255,255,0.48)' d='M18 28s-8-5.1-8-10.5c0-2.5 2-4.5 4.4-4.5 1.5 0 2.9.8 3.6 2 .7-1.2 2.1-2 3.6-2 2.4 0 4.4 2 4.4 4.5C26 22.9 18 28 18 28z'/%3E%3C/svg%3E");
+            background-size: 36px 36px;
+        }
+        .pattern-waves {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cpath d='M0 12 Q12 2 24 12 T48 12' fill='none' stroke='rgba(255,255,255,0.45)' stroke-width='2.5'/%3E%3C/svg%3E");
+            background-size: 48px 24px;
+        }
+        .pattern-confetti {
+            background-image:
+                radial-gradient(circle, rgba(244,63,94,0.35) 3px, transparent 3px),
+                radial-gradient(circle, rgba(59,130,246,0.35) 2.5px, transparent 2.5px),
+                radial-gradient(circle, rgba(250,204,21,0.45) 3px, transparent 3px),
+                radial-gradient(circle, rgba(168,85,247,0.35) 2px, transparent 2px);
+            background-size: 44px 44px;
+            background-position: 0 0, 18px 10px, 8px 28px, 30px 26px;
+        }
+        .pattern-floral {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg transform='translate(22 22)' fill='rgba(255,255,255,0.52)'%3E%3Ccircle cx='0' cy='-5.5' r='3.5'/%3E%3Ccircle cx='5.2' cy='-1.7' r='3.5'/%3E%3Ccircle cx='3.2' cy='4.5' r='3.5'/%3E%3Ccircle cx='-3.2' cy='4.5' r='3.5'/%3E%3Ccircle cx='-5.2' cy='-1.7' r='3.5'/%3E%3Ccircle cx='0' cy='0' r='2.5' fill='rgba(250,204,21,0.65)'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 44px 44px;
+        }
     </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col">
@@ -313,38 +349,75 @@
 
                 <!-- TAB 3: BINGKAI & TEKS -->
                 <div id="panel-frame" class="ctrl-panel hidden space-y-5">
-                    <!-- Warna Bingkai -->
+                    <!-- Warna Solid -->
                     <div>
-                        <h3 class="text-sm font-extrabold text-slate-800 mb-2">Warna Bingkai</h3>
-                        <div class="grid grid-cols-4 gap-2.5" id="color-options">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-sm font-extrabold text-slate-800">Warna Solid (12)</h3>
+                            <span id="custom-bg-badge" class="hidden text-[10px] font-bold bg-pink-100 text-pink-600 px-2 py-0.5 rounded-full">Custom Aktif</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2" id="color-options">
+                            <!-- Diisi oleh JS -->
+                        </div>
+                    </div>
+
+                    <!-- Gradien Estetik -->
+                    <div>
+                        <h3 class="text-sm font-extrabold text-slate-800 mb-2">Gradien Estetik (10)</h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-2 gap-2" id="gradient-options">
                             <!-- Diisi oleh JS -->
                         </div>
                     </div>
 
                     <!-- Pola Bingkai -->
                     <div>
-                        <h3 class="text-sm font-extrabold text-slate-800 mb-2">Pola / Tema</h3>
+                        <h3 class="text-sm font-extrabold text-slate-800 mb-2">Pola / Pattern (10)</h3>
                         <div class="grid grid-cols-2 gap-2" id="pattern-options">
                             <!-- Diisi oleh JS -->
                         </div>
                     </div>
 
+                    <!-- Upload Background Custom -->
+                    <div class="pt-3 border-t border-pink-50 space-y-2.5">
+                        <h3 class="text-sm font-extrabold text-slate-800">Background Custom</h3>
+                        <p class="text-[11px] text-slate-500">Unggah foto atau wallpaper sendiri sebagai latar belakang bingkai.</p>
+                        <div class="flex items-center gap-2">
+                            <label class="flex-1 cursor-pointer py-2.5 px-3 rounded-xl bg-pink-50 hover:bg-pink-100 border border-dashed border-pink-300 text-pink-600 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="image-plus" class="w-4 h-4"></i>
+                                Upload Gambar
+                                <input type="file" id="bg-upload" accept="image/*" class="hidden" onchange="handleCustomBgUpload(event)">
+                            </label>
+                            <button id="btn-reset-bg" onclick="resetCustomBg()" class="hidden py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition flex items-center gap-1">
+                                <i data-lucide="x" class="w-4 h-4"></i>
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+
                     <!-- Kustomisasi Teks -->
                     <div class="space-y-3 pt-2 border-t border-pink-50">
-                        <h3 class="text-sm font-extrabold text-slate-800">Teks &amp; Caption</h3>
-                        <div>
-                            <label class="text-xs font-semibold text-slate-600 block mb-1">Judul / Caption Strip</label>
-                            <input type="text" id="input-caption" value="SnapBox Memories" oninput="updateText()" placeholder="Misal: Ulang Tahun Rina" class="w-full px-3.5 py-2 rounded-xl border border-pink-200 focus:border-pink-400 focus:ring-2 focus:ring-pink-100 outline-none text-sm transition">
+                <!-- Area Bingkai Interaktif (Stage) -->
+                <div class="w-full flex justify-center bg-slate-50 rounded-2xl p-4 sm:p-6 border border-dashed border-pink-200 overflow-x-auto">
+                    <div id="strip-stage" class="relative shadow-2xl transition-all duration-300 flex flex-col items-center select-none overflow-hidden" style="background-color: #ffffff; padding: 18px 18px 28px 18px; width: 320px;">
+                        <!-- Layer Pattern di atas warna/gradien/gambar -->
+                        <div id="strip-pattern-layer" class="absolute inset-0 pointer-events-none"></div>
+
+                        <!-- Judul Atas (Opsional) -->
+                        <div id="preview-title-top" class="relative z-10 hidden w-full text-center mb-3 font-bold tracking-wide text-sm"></div>
+                        
+                        <!-- Grid Foto -->
+                        <div id="preview-photos-grid" class="relative z-10 w-full grid gap-3">
+                            <!-- Diisi dinamis -->
                         </div>
-                        <div class="flex items-center justify-between gap-3">
-                            <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700">
-                                <input type="checkbox" id="check-date" checked onchange="updateText()" class="w-4 h-4 accent-pink-500 rounded">
-                                Tampilkan Tanggal Otomatis
-                            </label>
-                            <select id="select-text-pos" onchange="updateText()" class="text-xs font-semibold bg-pink-50 border border-pink-200 rounded-lg px-2.5 py-1.5 outline-none">
-                                <option value="bottom">Di Bawah</option>
-                                <option value="top">Di Atas</option>
-                            </select>
+
+                        <!-- Judul Bawah / Tanggal -->
+                        <div id="preview-footer" class="relative z-10 w-full text-center mt-4 flex flex-col items-center">
+                            <div id="preview-caption" class="font-handwriting text-2xl font-bold leading-tight text-slate-800">SnapBox Memories</div>
+                            <div id="preview-date" class="text-[10px] font-semibold tracking-widest uppercase opacity-60 mt-1"></div>
+                        </div>
+
+                        <!-- Container Stiker Drag & Drop -->
+                        <div id="sticker-layer" class="absolute inset-0 z-20 overflow-hidden pointer-events-none">
+                            <!-- Stiker yang ditambahkan akan aktif pointer-events-auto -->
                         </div>
                     </div>
                 </div>
@@ -356,47 +429,47 @@
                             <h3 class="text-sm font-extrabold text-slate-800">Dekorasi Stiker</h3>
                             <button onclick="clearStickers()" class="text-[11px] font-bold text-rose-500 hover:text-rose-600">Hapus Semua</button>
                         </div>
-                        <p class="text-xs text-slate-500 mb-3">Klik stiker untuk menempelkannya ke strip foto. Geser posisinya di tab <b>Hasil &amp; Stiker</b>.</p>
-                        <div class="grid grid-cols-5 gap-2" id="sticker-palette">
-                            <!-- Diisi oleh JS -->
-                        </div>
-                    </div>
-                </div>
+        const SOLID_COLORS = [
+            { id: 'white', name: 'Putih', bg: '#ffffff', text: '#1e293b', isGrad: false },
+            { id: 'black', name: 'Hitam', bg: '#18181b', text: '#f8fafc', isGrad: false },
+            { id: 'cream', name: 'Cream', bg: '#fdf6e3', text: '#78350f', isGrad: false },
+            { id: 'pink', name: 'Soft Pink', bg: '#fce7f3', text: '#9d174d', isGrad: false },
+            { id: 'blue', name: 'Baby Blue', bg: '#dbeafe', text: '#1e40af', isGrad: false },
+            { id: 'lilac', name: 'Lilac', bg: '#f3e8ff', text: '#6b21a8', isGrad: false },
+            { id: 'sage', name: 'Sage', bg: '#dcfce7', text: '#166534', isGrad: false },
+            { id: 'mint', name: 'Mint', bg: '#ccfbf1', text: '#115e59', isGrad: false },
+            { id: 'butter', name: 'Butter', bg: '#fef9c3', text: '#854d0e', isGrad: false },
+            { id: 'peach', name: 'Peach', bg: '#ffedd5', text: '#9a3412', isGrad: false },
+            { id: 'terracotta', name: 'Terracotta', bg: '#e07a5f', text: '#ffffff', isGrad: false },
+            { id: 'navy', name: 'Navy Blue', bg: '#1e293b', text: '#f8fafc', isGrad: false }
+        ];
 
-            </div>
+        const GRADIENTS = [
+            { id: 'grad-sunset', name: 'Sunset Glow', bg: 'linear-gradient(135deg, #fbcfe8 0%, #fde68a 50%, #fdba74 100%)', text: '#4a044e', isGrad: true, stops: ['#fbcfe8', '#fde68a', '#fdba74'] },
+            { id: 'grad-cotton', name: 'Cotton Candy', bg: 'linear-gradient(135deg, #f9a8d4 0%, #bfdbfe 100%)', text: '#1e293b', isGrad: true, stops: ['#f9a8d4', '#bfdbfe'] },
+            { id: 'grad-aurora', name: 'Aurora Borealis', bg: 'linear-gradient(135deg, #6ee7b7 0%, #3b82f6 50%, #9333ea 100%)', text: '#ffffff', isGrad: true, stops: ['#6ee7b7', '#3b82f6', '#9333ea'] },
+            { id: 'grad-matcha', name: 'Matcha Latte', bg: 'linear-gradient(135deg, #d9f99d 0%, #fef9c3 100%)', text: '#365314', isGrad: true, stops: ['#d9f99d', '#fef9c3'] },
+            { id: 'grad-lavender', name: 'Lavender Haze', bg: 'linear-gradient(135deg, #ddd6fe 0%, #fae8ff 100%)', text: '#581c87', isGrad: true, stops: ['#ddd6fe', '#fae8ff'] },
+            { id: 'grad-peach', name: 'Peach Fuzz', bg: 'linear-gradient(135deg, #fed7aa 0%, #fecdd3 100%)', text: '#7c2d12', isGrad: true, stops: ['#fed7aa', '#fecdd3'] },
+            { id: 'grad-cyber', name: 'Cyber Neon', bg: 'linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #06b6d4 100%)', text: '#ffffff', isGrad: true, stops: ['#ec4899', '#8b5cf6', '#06b6d4'] },
+            { id: 'grad-ocean', name: 'Ocean Breeze', bg: 'linear-gradient(135deg, #67e8f9 0%, #3b82f6 100%)', text: '#0f172a', isGrad: true, stops: ['#67e8f9', '#3b82f6'] },
+            { id: 'grad-rose', name: 'Vintage Rose', bg: 'linear-gradient(135deg, #fda4af 0%, #f5d0fe 100%)', text: '#881337', isGrad: true, stops: ['#fda4af', '#f5d0fe'] },
+            { id: 'grad-midnight', name: 'Midnight Sky', bg: 'linear-gradient(135deg, #0f172a 0%, #312e81 55%, #581c87 100%)', text: '#f8fafc', isGrad: true, stops: ['#0f172a', '#312e81', '#581c87'] }
+        ];
 
-            <!-- Action Footer Sticky di Panel Kanan -->
-            <div class="p-4 border-t border-pink-100 bg-pink-50/30 flex items-center gap-2.5">
-                <button onclick="switchView('preview')" class="flex-1 py-3 rounded-2xl bg-white hover:bg-pink-50 border border-pink-200 text-pink-600 font-bold text-xs sm:text-sm transition">
-                    Lihat Hasil Strip
-                </button>
-                <button onclick="downloadStrip()" class="flex-1 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-bold text-xs sm:text-sm shadow-lg shadow-pink-200 transition flex items-center justify-center gap-1.5">
-                    <i data-lucide="download" class="w-4 h-4"></i>
-                    Unduh HD
-                </button>
-            </div>
-        </aside>
-    </main>
+        const COLORS = [...SOLID_COLORS, ...GRADIENTS];
 
-    <!-- Notification Toast -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900/90 backdrop-blur-md text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2">
-        <i data-lucide="info" class="w-4 h-4 text-pink-400"></i>
-        <span id="toast-msg">Notifikasi</span>
-    </div>
-
-    <!-- Hidden Canvas untuk Render Export HD -->
-    <canvas id="export-canvas" class="hidden"></canvas>
-    <canvas id="capture-canvas" class="hidden"></canvas>
-
-    <script>
-        // --- DATA & KONFIGURASI ---
-        const LAYOUTS = [
-            { id: 'single', name: '1 Foto (Polaroid)', count: 1, cols: 1, aspect: 'aspect-square', previewIcon: 'square' },
-            { id: 'duo-v', name: '2 Foto (Vertikal)', count: 2, cols: 1, aspect: 'aspect-[4/3]', previewIcon: 'rows-2' },
-            { id: 'duo-h', name: '2 Foto (Horizontal)', count: 2, cols: 2, aspect: 'aspect-[3/4]', previewIcon: 'columns-2' },
-            { id: 'trio-v', name: '3 Foto (Classic)', count: 3, cols: 1, aspect: 'aspect-[4/3]', previewIcon: 'rows-3' },
-            { id: 'strip-4', name: '4 Foto (1x4 Strip)', count: 4, cols: 1, aspect: 'aspect-[4/3]', previewIcon: 'list' },
-            { id: 'grid-4', name: '4 Foto (Grid 2x2)', count: 4, cols: 2, aspect: 'aspect-square', previewIcon: 'grid-2x2' }
+        const PATTERNS = [
+            { id: 'plain', name: 'Polos', class: '' },
+            { id: 'polkadot', name: 'Polkadot', class: 'pattern-polkadot' },
+            { id: 'checker', name: 'Checkerboard', class: 'pattern-checker' },
+            { id: 'stars', name: 'Bintang', class: 'pattern-stars' },
+            { id: 'gingham', name: 'Gingham', class: 'pattern-gingham' },
+            { id: 'stripes', name: 'Stripes', class: 'pattern-stripes' },
+            { id: 'hearts', name: 'Hati', class: 'pattern-hearts' },
+            { id: 'waves', name: 'Gelombang', class: 'pattern-waves' },
+            { id: 'confetti', name: 'Confetti', class: 'pattern-confetti' },
+            { id: 'floral', name: 'Bunga', class: 'pattern-floral' }
         ];
 
         const FILTERS = [
@@ -439,8 +512,9 @@
             soundOn: true,
             layout: LAYOUTS[4], // Default 4 Foto 1x4 Strip
             filter: FILTERS[0],
-            color: COLORS[0],
+            color: SOLID_COLORS[0],
             pattern: PATTERNS[0],
+            customBg: null, // Menyimpan dataURL gambar background custom
             caption: 'SnapBox Memories',
             showDate: true,
             textPos: 'bottom',
@@ -702,21 +776,21 @@
                 </button>
             `).join('');
 
-            // Filters
-            const filterEl = document.getElementById('filter-options');
-            filterEl.innerHTML = FILTERS.map(f => `
-                <button onclick="selectFilter('${f.id}')" data-filter="${f.id}" class="filter-btn p-2.5 rounded-xl border-2 text-center transition ${f.id === state.filter.id ? 'border-pink-500 bg-pink-50' : 'border-slate-100 hover:border-pink-200 bg-white'}">
-                    <div class="w-full h-10 rounded-lg mb-1.5 bg-gradient-to-tr from-pink-300 via-sky-200 to-amber-200" style="filter: ${f.css};"></div>
-                    <div class="text-[11px] font-bold text-slate-700">${f.name}</div>
+            // Solid Colors
+            const colorEl = document.getElementById('color-options');
+            colorEl.innerHTML = SOLID_COLORS.map(c => `
+                <button onclick="selectColor('${c.id}')" data-color="${c.id}" class="color-btn flex flex-col items-center gap-1 p-1.5 rounded-xl border-2 transition ${!state.customBg && c.id === state.color.id ? 'border-pink-500 bg-pink-50' : 'border-transparent hover:bg-slate-50'}" title="${c.name}">
+                    <div class="w-9 h-9 rounded-full shadow-inner border border-slate-200" style="background: ${c.bg};"></div>
+                    <span class="text-[10px] font-semibold text-slate-600 truncate w-full text-center">${c.name}</span>
                 </button>
             `).join('');
 
-            // Colors
-            const colorEl = document.getElementById('color-options');
-            colorEl.innerHTML = COLORS.map(c => `
-                <button onclick="selectColor('${c.id}')" data-color="${c.id}" class="color-btn flex flex-col items-center gap-1 p-1.5 rounded-xl border-2 transition ${c.id === state.color.id ? 'border-pink-500 bg-pink-50' : 'border-transparent hover:bg-slate-50'}" title="${c.name}">
-                    <div class="w-10 h-10 rounded-full shadow-inner border border-slate-200" style="background: ${c.bg};"></div>
-                    <span class="text-[10px] font-semibold text-slate-600 truncate w-full text-center">${c.name.split(' ')[0]}</span>
+            // Gradients
+            const gradEl = document.getElementById('gradient-options');
+            gradEl.innerHTML = GRADIENTS.map(g => `
+                <button onclick="selectColor('${g.id}')" data-color="${g.id}" class="color-btn flex items-center gap-2 p-2 rounded-xl border-2 transition ${!state.customBg && g.id === state.color.id ? 'border-pink-500 bg-pink-50' : 'border-slate-100 hover:border-pink-200 bg-white'}" title="${g.name}">
+                    <div class="w-8 h-8 rounded-lg shadow-inner border border-white/60 shrink-0" style="background: ${g.bg};"></div>
+                    <span class="text-[11px] font-bold text-slate-700 truncate">${g.name}</span>
                 </button>
             `).join('');
 
@@ -765,12 +839,51 @@
 
         function selectColor(id) {
             state.color = COLORS.find(c => c.id === id);
+            state.customBg = null;
+            document.getElementById('btn-reset-bg').classList.add('hidden');
+            document.getElementById('custom-bg-badge').classList.add('hidden');
             document.querySelectorAll('.color-btn').forEach(btn => {
-                btn.className = btn.dataset.color === id
-                    ? 'color-btn flex flex-col items-center gap-1 p-1.5 rounded-xl border-2 transition border-pink-500 bg-pink-50'
-                    : 'color-btn flex flex-col items-center gap-1 p-1.5 rounded-xl border-2 transition border-transparent hover:bg-slate-50';
+                const isGrad = btn.dataset.color.startsWith('grad-');
+                if (btn.dataset.color === id) {
+                    btn.className = isGrad
+                        ? 'color-btn flex items-center gap-2 p-2 rounded-xl border-2 transition border-pink-500 bg-pink-50'
+                        : 'color-btn flex flex-col items-center gap-1 p-1.5 rounded-xl border-2 transition border-pink-500 bg-pink-50';
+                } else {
+                    btn.className = isGrad
+                        ? 'color-btn flex items-center gap-2 p-2 rounded-xl border-2 transition border-slate-100 hover:border-pink-200 bg-white'
+                        : 'color-btn flex flex-col items-center gap-1 p-1.5 rounded-xl border-2 transition border-transparent hover:bg-slate-50';
+                }
             });
             updateUI();
+        }
+
+        function handleCustomBgUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                state.customBg = ev.target.result;
+                document.getElementById('btn-reset-bg').classList.remove('hidden');
+                document.getElementById('custom-bg-badge').classList.remove('hidden');
+                document.querySelectorAll('.color-btn').forEach(btn => {
+                    const isGrad = btn.dataset.color.startsWith('grad-');
+                    btn.className = isGrad
+                        ? 'color-btn flex items-center gap-2 p-2 rounded-xl border-2 transition border-slate-100 hover:border-pink-200 bg-white'
+                        : 'color-btn flex flex-col items-center gap-1 p-1.5 rounded-xl border-2 transition border-transparent hover:bg-slate-50';
+                });
+                updateUI();
+                showToast('Background custom diterapkan! 🖼️');
+            };
+            reader.readAsDataURL(file);
+            e.target.value = '';
+        }
+
+        function resetCustomBg() {
+            state.customBg = null;
+            document.getElementById('btn-reset-bg').classList.add('hidden');
+            document.getElementById('custom-bg-badge').classList.add('hidden');
+            selectColor(state.color.id);
+            showToast('Background custom dihapus');
         }
 
         function selectPattern(id) {
@@ -812,9 +925,15 @@
 
             // Update Stage Preview Strip
             const stage = document.getElementById('strip-stage');
-            stage.style.background = state.color.bg;
-            stage.style.color = state.color.text;
-            stage.className = `relative shadow-2xl transition-all duration-300 flex flex-col items-center select-none ${state.pattern.class}`;
+            const patLayer = document.getElementById('strip-pattern-layer');
+            if (state.customBg) {
+                stage.style.background = `url('${state.customBg}') center/cover no-repeat`;
+                stage.style.color = '#ffffff';
+            } else {
+                stage.style.background = state.color.bg;
+                stage.style.color = state.color.text;
+            }
+            patLayer.className = `absolute inset-0 pointer-events-none ${state.pattern.class}`;
 
             const grid = document.getElementById('preview-photos-grid');
             grid.className = `w-full grid gap-3 ${state.layout.cols === 2 ? 'grid-cols-2' : 'grid-cols-1'}`;
@@ -841,14 +960,14 @@
             const dateEl = document.getElementById('preview-date');
 
             captionEl.textContent = state.caption;
-            captionEl.style.color = state.color.text;
+            captionEl.style.color = state.customBg ? '#ffffff' : state.color.text;
             dateEl.textContent = state.showDate ? dateStr : '';
-            dateEl.style.color = state.color.text;
+            dateEl.style.color = state.customBg ? '#ffffff' : state.color.text;
 
             if (state.textPos === 'top') {
                 titleTop.classList.remove('hidden');
                 titleTop.textContent = state.caption + (state.showDate ? ` • ${dateStr}` : '');
-                titleTop.style.color = state.color.text;
+                titleTop.style.color = state.customBg ? '#ffffff' : state.color.text;
                 footer.classList.add('hidden');
             } else {
                 titleTop.classList.add('hidden');
@@ -889,101 +1008,32 @@
                 const rect = layer.getBoundingClientRect();
                 const clientX = e.touches ? e.touches[0].clientX : e.clientX;
                 const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-                const x = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
-                const y = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
-                el.style.left = x + '%';
-                el.style.top = y + '%';
-                item.x = x;
-                item.y = y;
-            };
-            const onEnd = () => { isDragging = false; };
-
-            el.addEventListener('mousedown', onStart);
-            el.addEventListener('touchstart', onStart, { passive: false });
-            window.addEventListener('mousemove', onMove);
-            window.addEventListener('touchmove', onMove, { passive: false });
-            window.addEventListener('mouseup', onEnd);
-            window.addEventListener('touchend', onEnd);
-
-            layer.appendChild(el);
-            switchView('preview');
-            showToast(`Stiker ${emoji} ditambahkan! Geser posisinya.`);
-        }
-
-        function clearStickers() {
-            state.stickers = [];
-            document.getElementById('sticker-layer').innerHTML = '';
-            showToast('Semua stiker dihapus');
-        }
-
-        // --- SWITCH VIEW & TABS ---
-        function switchView(view) {
-            const vCam = document.getElementById('view-camera');
-            const vPrev = document.getElementById('view-preview');
-            const tCam = document.getElementById('tab-view-camera');
-            const tPrev = document.getElementById('tab-view-preview');
-
-            if (view === 'camera') {
-                vCam.classList.remove('hidden');
-                vPrev.classList.add('hidden');
-                tCam.className = 'px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-pink-500 text-white shadow-sm';
-                tPrev.className = 'px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 text-slate-600 hover:bg-pink-50';
-            } else {
-                vCam.classList.add('hidden');
-                vPrev.classList.remove('hidden');
-                tPrev.className = 'px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-pink-500 text-white shadow-sm';
-                tCam.className = 'px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 text-slate-600 hover:bg-pink-50';
-            }
-        }
-
-        function switchTab(tab) {
-            document.querySelectorAll('.ctrl-panel').forEach(p => p.classList.add('hidden'));
-            document.getElementById('panel-' + tab).classList.remove('hidden');
-            document.querySelectorAll('.ctrl-tab').forEach(b => {
-                b.className = b.dataset.tab === tab
-                    ? 'ctrl-tab py-2.5 rounded-xl text-[11px] sm:text-xs font-bold flex flex-col items-center gap-1 transition bg-white text-pink-600 shadow-sm'
-                    : 'ctrl-tab py-2.5 rounded-xl text-[11px] sm:text-xs font-bold flex flex-col items-center gap-1 transition text-slate-500 hover:bg-white/60';
-            });
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').textContent = msg;
-            toast.classList.remove('opacity-0', 'pointer-events-none');
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => {
-                toast.classList.add('opacity-0', 'pointer-events-none');
-            }, 2500);
-        }
-
-        // --- EXPORT PNG RESOLUSI TINGGI (HTML5 CANVAS) ---
-        async function downloadStrip() {
-            const canvas = document.getElementById('export-canvas');
-            const ctx = canvas.getContext('2d');
-
-            const cols = state.layout.cols;
-            const rows = Math.ceil(state.layout.count / cols);
-            const pad = 48;
-            const gap = 32;
-            const slotW = cols === 2 ? 480 : 620;
-            const slotH = state.layout.aspect.includes('square') ? slotW : (state.layout.aspect.includes('3/4') ? slotW * 1.33 : slotW * 0.75);
-            const headerH = state.textPos === 'top' ? 90 : 0;
-            const footerH = state.textPos === 'bottom' ? 140 : 30;
-
-            canvas.width = pad * 2 + cols * slotW + (cols - 1) * gap;
-            canvas.height = pad * 2 + headerH + footerH + rows * slotH + (rows - 1) * gap;
-
-            // 1. Background Color / Gradient
-            if (state.color.isGrad) {
+            // 1. Background Color / Gradient / Custom Image
+            if (state.customBg) {
+                const bgImg = await loadImage(state.customBg);
+                const imgRatio = bgImg.width / bgImg.height;
+                const canvasRatio = canvas.width / canvas.height;
+                let drawW = canvas.width, drawH = canvas.height, drawX = 0, drawY = 0;
+                if (imgRatio > canvasRatio) {
+                    drawW = canvas.height * imgRatio;
+                    drawX = -(drawW - canvas.width) / 2;
+                } else {
+                    drawH = canvas.width / imgRatio;
+                    drawY = -(drawH - canvas.height) / 2;
+                }
+                ctx.drawImage(bgImg, drawX, drawY, drawW, drawH);
+            } else if (state.color.isGrad) {
                 const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-                grad.addColorStop(0, state.color.stops[0]);
-                grad.addColorStop(0.5, state.color.stops[1]);
-                grad.addColorStop(1, state.color.stops[2]);
+                const stops = state.color.stops;
+                stops.forEach((col, idx) => {
+                    grad.addColorStop(idx / (stops.length - 1), col);
+                });
                 ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
             } else {
                 ctx.fillStyle = state.color.bg;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
             }
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
 
             // 2. Pattern Overlay
             if (state.pattern.id === 'polkadot') {
@@ -999,6 +1049,75 @@
                 for (let x = 0; x < canvas.width; x += size) {
                     for (let y = 0; y < canvas.height; y += size) {
                         if (((x/size) + (y/size)) % 2 === 0) ctx.fillRect(x, y, size, size);
+                    }
+                }
+            } else if (state.pattern.id === 'stars') {
+                ctx.fillStyle = 'rgba(255,255,255,0.75)';
+                for (let x = 24; x < canvas.width; x += 56) {
+                    for (let y = 24; y < canvas.height; y += 56) {
+                        ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI*2); ctx.fill();
+                        ctx.beginPath(); ctx.arc(x + 28, y + 28, 2, 0, Math.PI*2); ctx.fill();
+                    }
+                }
+            } else if (state.pattern.id === 'gingham') {
+                const s = 52;
+                ctx.fillStyle = 'rgba(255,255,255,0.32)';
+                for (let x = 0; x < canvas.width; x += s * 2) ctx.fillRect(x, 0, s, canvas.height);
+                ctx.fillStyle = 'rgba(0,0,0,0.06)';
+                for (let y = 0; y < canvas.height; y += s * 2) ctx.fillRect(0, y, canvas.width, s);
+            } else if (state.pattern.id === 'stripes') {
+                ctx.save();
+                ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+                ctx.lineWidth = 14;
+                for (let i = -canvas.height; i < canvas.width + canvas.height; i += 36) {
+                    ctx.beginPath();
+                    ctx.moveTo(i, 0);
+                    ctx.lineTo(i + canvas.height, canvas.height);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            } else if (state.pattern.id === 'hearts') {
+                ctx.fillStyle = 'rgba(255,255,255,0.48)';
+                for (let x = 36; x < canvas.width; x += 72) {
+                    for (let y = 36; y < canvas.height; y += 72) {
+                        ctx.font = '26px sans-serif';
+                        ctx.fillText('❤', x, y);
+                    }
+                }
+            } else if (state.pattern.id === 'waves') {
+                ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+                ctx.lineWidth = 4;
+                for (let y = 24; y < canvas.height; y += 48) {
+                    ctx.beginPath();
+                    for (let x = 0; x <= canvas.width; x += 24) {
+                        const wy = y + Math.sin(x * 0.08) * 10;
+                        if (x === 0) ctx.moveTo(x, wy);
+                        else ctx.lineTo(x, wy);
+                    }
+                    ctx.stroke();
+                }
+            } else if (state.pattern.id === 'confetti') {
+                const colsConf = ['rgba(244,63,94,0.4)', 'rgba(59,130,246,0.4)', 'rgba(250,204,21,0.5)', 'rgba(168,85,247,0.4)'];
+                for (let x = 20; x < canvas.width; x += 84) {
+                    for (let y = 20; y < canvas.height; y += 84) {
+                        ctx.fillStyle = colsConf[0]; ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI*2); ctx.fill();
+                        ctx.fillStyle = colsConf[1]; ctx.beginPath(); ctx.arc(x + 36, y + 18, 5, 0, Math.PI*2); ctx.fill();
+                        ctx.fillStyle = colsConf[2]; ctx.beginPath(); ctx.arc(x + 14, y + 52, 6, 0, Math.PI*2); ctx.fill();
+                        ctx.fillStyle = colsConf[3]; ctx.beginPath(); ctx.arc(x + 56, y + 48, 4.5, 0, Math.PI*2); ctx.fill();
+                    }
+                }
+            } else if (state.pattern.id === 'floral') {
+                for (let x = 44; x < canvas.width; x += 88) {
+                    for (let y = 44; y < canvas.height; y += 88) {
+                        ctx.fillStyle = 'rgba(255,255,255,0.55)';
+                        for (let a = 0; a < 5; a++) {
+                            const ang = (a * 2 * Math.PI) / 5;
+                            ctx.beginPath();
+                            ctx.arc(x + Math.cos(ang)*9, y + Math.sin(ang)*9, 6, 0, Math.PI*2);
+                            ctx.fill();
+                        }
+                        ctx.fillStyle = 'rgba(250,204,21,0.75)';
+                        ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI*2); ctx.fill();
                     }
                 }
             }
@@ -1039,7 +1158,7 @@
 
             // 4. Text & Date
             const dateStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
-            ctx.fillStyle = state.color.text;
+            ctx.fillStyle = state.customBg ? '#ffffff' : state.color.text;
             ctx.textAlign = 'center';
 
             if (state.textPos === 'top') {
